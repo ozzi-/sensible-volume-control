@@ -17,6 +17,25 @@ speaker, wired headphones, line-out, and Bluetooth.
 media = 0:-20000,1:-4416,2:-4232,...,25:0     (1.84 dB per step)
 ```
 
+## Quick install (Sailfish CLI)
+
+Run this single line from a terminal on the phone. It fetches `apply.sh` and
+`restore.sh`, then applies the volume curve as root (`devel-su` asks for your
+root password):
+
+```sh
+curl -Ls https://raw.githubusercontent.com/ozzi-/sensible-volume-control/main/install.sh | sh
+```
+
+Then **reboot** the phone. To undo later:
+
+```sh
+devel-su sh ~/sensible-volume-control/restore.sh
+devel-su reboot
+```
+
+If a Sailfish system update resets the curve to stock, just re-run the one-liner.
+
 ## Why not a Patchmanager web-catalog patch
 
 Patchmanager ≥ 3.0 does **not** modify files on disk. It serves patched content
