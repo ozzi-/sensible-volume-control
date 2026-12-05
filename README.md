@@ -36,6 +36,25 @@ devel-su reboot
 
 If a Sailfish system update resets the curve to stock, just re-run the one-liner.
 
+## Install via RPM
+
+Prefer an RPM? A `noarch` package is attached to each [release]
+(https://github.com/ozzi-/sensible-volume-control/releases). It does the work
+automatically: installing it applies the curve, removing it restores the stock
+tables (from `/opt/sfos-fine-volume-backup`). Copy it to the phone and:
+
+```sh
+devel-su rpm -Uvh --nodeps sensible-volume-control-1.1.0-1.noarch.rpm
+devel-su reboot
+```
+
+Remove and restore stock anytime:
+
+```sh
+devel-su rpm -e sensible-volume-control
+devel-su reboot
+```
+
 ## Why not a Patchmanager web-catalog patch
 
 Patchmanager ≥ 3.0 does **not** modify files on disk. It serves patched content
