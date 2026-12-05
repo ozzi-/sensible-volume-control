@@ -52,7 +52,22 @@ Original files are backed up to `/opt/sfos-fine-volume-backup` before any
 change, and `restore.sh` recovers them. This is a real system modification —
 understand it before running.
 
-Only the `media` stream curve is modified; `call` and `voip` are left untouched.
+Only the `media` stream curve is modified; `call` and `voip` are left
+untouched.
+
+## System updates
+
+The patched files are owned by the `droid-config-jp2601-pulseaudio-settings`
+package and are ordinary (non-`%config`) data files. They cannot brick the
+phone: during a Sailfish update the package's stock files simply overwrite our
+edits, reverting the volume curve to stock. To re-apply afterwards, just run
+`apply.sh` again (then reboot).
+
+Note: because the backup is captured once per file, `restore.sh` restores the
+original as it was **before** `apply.sh` ran last captured it — not any newer
+stock default shipped by an update. If you ever want pristine post-update
+stock, delete `/opt/sfos-fine-volume-backup` and re-run `apply.sh` to capture
+fresh originals.
 
 ## License
 
